@@ -42,45 +42,30 @@ body {
 
 /* BACKGROUND */
 
+
+/* BACKGROUND */
+
 .bg {
     position: fixed;
     inset: 0;
     z-index: -2;
-    overflow: hidden;
 
     background:
         linear-gradient(
             90deg,
-            rgba(20,5,13,.65),
-            rgba(35,7,19,.25),
-            rgba(20,5,13,.65)
+            rgba(20,5,13,.83),
+            rgba(35,7,19,.43),
+            rgba(20,5,13,.76)
         ),
         linear-gradient(
             0deg,
-            rgba(20,5,13,.65),
-            rgba(20,5,13,.08)
+            rgba(20,5,13,.88),
+            transparent 75%
         ),
-        url("background.jpg") center / contain no-repeat;
+        url("background.jpg") center / cover no-repeat;
 
     background-color: #16070e;
 }
-
-/* Blurred background filling empty spaces */
-
-.bg::before {
-    content: "";
-    position: absolute;
-    inset: -25px;
-
-    background: url("background.jpg") center / cover no-repeat;
-
-    filter: blur(20px);
-    transform: scale(1.08);
-    opacity: .85;
-    z-index: -1;
-}
-
-/* Dark cinematic overlay */
 
 .bg::after {
     content: "";
@@ -90,11 +75,32 @@ body {
     background:
         radial-gradient(
             circle at 50% 35%,
-            transparent 5%,
-            rgba(20,5,13,.35) 100%
+            transparent,
+            rgba(20,5,13,.4)
         );
+}
 
-    pointer-events: none;
+/* MOBILE & TABLET */
+
+@media (max-width: 720px) {
+    .bg {
+        background-size:
+            auto,
+            auto,
+            contain;
+
+        background-position:
+            center,
+            center,
+            center;
+
+        background-repeat:
+            no-repeat,
+            no-repeat,
+            no-repeat;
+
+        background-color: #16070e;
+    }
 }
 
 /* STARS */
