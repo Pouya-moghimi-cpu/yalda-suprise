@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight — Yalda for You</title>
+
+    <style>
+        @font-face {
+            font-family: Nastaliq;
+            src: url("IranNastaliq.ttf") format("truetype");
+        }
+
+        :root {
+            --gold: #e8c47c;
+            --cream: #f8e9d0;
+            --wine: #4b1027;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: #16070e;
+            color: var(--cream);
+            font-family: Nastaliq, serif;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND */
+
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                    linear-gradient(90deg, rgba(20,5,13,.83), rgba(35,7,19,.43), rgba(20,5,13,.76)),
+                    linear-gradient(0deg, rgba(20,5,13,.88), transparent 75%),
+                    url("background.jpg") center/cover no-repeat;
+            transform: scale(1.02);
+        }
+
+        .bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 35%, transparent, rgba(20,5,13,.4));
+        }
+
+        #stars {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            bottom: -20px;
+            color: var(--gold);
+            text-shadow: 0 0 12px var(--gold);
+            animation: rise linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) rotate(0); opacity: 0; }
+            20% { opacity: .65; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* INTRO */
+
+        .intro {
+            min-height: 100svh;
+            display: flex;
+            align-items: center;
+            padding: 8%;
+            position: relative;
+            transition: opacity 1s, transform 1s;
+        }
+
+        .intro-content {
+            max-width: 720px;
+            animation: enter 1.5s ease both;
+        }
+
+        @keyframes enter {
+            from { opacity: 0; transform: translateY(35px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .kicker {
+            color: var(--gold);
+            font-size: 21px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .intro h1 {
+            font-size: clamp(43px, 8vw, 85px);
+            line-height: 1.7;
+            font-weight: normal;
+            color: #fff0d4;
+            text-shadow: 0 5px 30px #000;
+        }
+
+        .intro h1 span { color: var(--gold); }
+
+        .intro-desc {
+            font-size: 22px;
+            color: #f1d9c0;
+            margin-top: 12px;
+        }
+
+        .line {
+            width: 120px;
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold), transparent);
+            margin: 25px 0;
+        }
+
+        .enter {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 11px 34px 17px;
+            background: rgba(230,190,117,.13);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            color: var(--gold);
+            font: 22px Nastaliq;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: .4s;
+        }
+
+        .enter:hover {
+            background: var(--gold);
+            color: #270a16;
+            transform: translateY(-4px);
+            box-shadow: 0 0 30px #e8c47c55;
+        }
+
+        /* MAIN */
+
+        .main {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.3s;
+        }
+
+        .main.visible { opacity: 1; }
+
+        /* HERO */
+
+        .hero {
+            min-height: 88vh;
+            display: flex;
+            align-items: flex-end;
+            padding: 8%;
+            position: relative;
+            background: linear-gradient(0deg, rgba(20,5,13,.92), transparent 75%);
+        }
+
+        .hero-content { max-width: 750px; }
+
+        .hero-label {
+            color: var(--gold);
+            font-size: 20px;
+            margin-bottom: 15px;
+        }
+
+        .hero h2 {
+            font-size: clamp(38px, 7vw, 75px);
+            font-weight: normal;
+            line-height: 1.8;
+            color: #fff0d5;
+            text-shadow: 0 4px 25px #000;
+        }
+
+        .hero h2 span { color: var(--gold); }
+
+        .hero p {
+            font-size: 22px;
+            color: #f2ddc5;
+            margin-top: 15px;
+        }
+
+        /* CONTENT */
+
+        .content {
+            max-width: 1100px;
+            margin: auto;
+            padding: 30px 25px 90px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading small {
+            color: var(--gold);
+            font-size: 19px;
+            letter-spacing: 2px;
+        }
+
+        .section-heading h2 {
+            color: #ffe9c5;
+            font-size: 37px;
+            font-weight: normal;
+            margin-top: 10px;
+        }
+
+        /* MEMORY ALBUM */
+
+        .memory-album {
+            position: relative;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 55px;
+            align-items: center;
+            padding: 55px 45px;
+            border: 1px solid rgba(232,196,124,.48);
+            background:
+                    linear-gradient(135deg, rgba(69,17,37,.88), rgba(27,8,19,.87));
+            box-shadow: 0 25px 80px #0008;
+            overflow: hidden;
+            isolation: isolate;
+        }
+
+        .memory-album::before {
+            content: "";
+            position: absolute;
+            inset: 12px;
+            border: 1px solid rgba(232,196,124,.18);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .memory-album::after {
+            content: "❦";
+            position: absolute;
+            left: -25px;
+            bottom: -100px;
+            font-family: serif;
+            font-size: 260px;
+            color: rgba(232,196,124,.055);
+            transform: rotate(-20deg);
+            z-index: -1;
+        }
+
+        /* STAMP */
+
+        .stamp-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .stamp {
+            width: 230px;
+            padding: 12px;
+            background: #f0dfc2;
+            position: relative;
+            transform: rotate(-5deg);
+            box-shadow: 0 18px 45px #0009;
+            transition: .5s;
+        }
+
+        .stamp:hover {
+            transform: rotate(0deg) translateY(-8px);
+        }
+
+        .stamp::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px dashed #9e7846;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .stamp img {
+            width: 100%;
+            height: 245px;
+            display: block;
+            object-fit: cover;
+            object-position: center;
+            filter: sepia(.13) contrast(1.04);
+        }
+
+        .stamp-bottom {
+            color: #633c2b;
+            text-align: center;
+            padding: 10px 2px 3px;
+            font-size: 19px;
+        }
+
+        .stamp-code {
+            font-family: Georgia, serif;
+            font-size: 9px;
+            color: #9d7953;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-top: 2px;
+        }
+
+        .stamp-caption {
+            position: absolute;
+            bottom: -45px;
+            color: var(--gold);
+            font-size: 17px;
+            white-space: nowrap;
+        }
+
+        /* ALBUM STORY */
+
+        .album-story {
+            position: relative;
+            padding: 15px 5px;
+        }
+
+        .album-top {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 25px;
+        }
+
+        .album-top .ornament {
+            color: var(--gold);
+            font-family: serif;
+            font-size: 28px;
+        }
+
+        .album-top span {
+            color: #d9b77c;
+            font-family: Georgia, serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+        }
+
+        .album-date {
+            color: var(--gold);
+            font-size: 68px;
+            line-height: 1.5;
+            text-shadow: 0 4px 25px #0007;
+        }
+
+        .album-subtitle {
+            color: #f4dfc4;
+            font-size: 25px;
+            margin-top: -4px;
+        }
+
+        .album-divider {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 22px 0;
+            color: var(--gold);
+        }
+
+        .album-divider::before,
+        .album-divider::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: linear-gradient(90deg, transparent, #d3aa69);
+        }
+
+        .album-divider::after {
+            background: linear-gradient(90deg, #d3aa69, transparent);
+        }
+
+        .album-quote {
+            font-size: 27px;
+            line-height: 2.1;
+            color: #fff0d7;
+        }
+
+        .album-quote span { color: var(--gold); }
+
+        .album-note {
+            margin-top: 24px;
+            color: #d9c2a7;
+            font-size: 19px;
+            line-height: 2;
+        }
+
+        .album-signature {
+            text-align: left;
+            color: var(--gold);
+            font-size: 22px;
+            margin-top: 25px;
+        }
+
+        /* POMEGRANATE DETAILS */
+
+        .pomegranate {
+            position: absolute;
+            top: 28px;
+            left: 30px;
+            font-size: 32px;
+            opacity: .85;
+            filter: drop-shadow(0 0 12px #e8c47c44);
+        }
+
+        .album-number {
+            position: absolute;
+            bottom: 20px;
+            left: 28px;
+            font-family: Georgia, serif;
+            color: rgba(232,196,124,.3);
+            font-size: 13px;
+            letter-spacing: 3px;
+        }
+
+        /* LOVE STORY */
+
+        .story {
+            max-width: 850px;
+            margin: 65px auto 0;
+            padding: 40px 45px;
+            background: rgba(57,10,29,.68);
+            border: 1px solid #d0a45e66;
+            border-radius: 4px 35px 4px 35px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 60px #0005;
+            text-align: center;
+        }
+
+        .story .opening {
+            color: var(--gold);
+            font-size: 28px;
+            line-height: 2;
+        }
+
+        .story p {
+            font-size: 23px;
+            line-height: 2.3;
+            color: #f8e9d7;
+            margin-top: 20px;
+        }
+
+        .story .ending {
+            color: var(--gold);
+            margin-top: 28px;
+            font-size: 27px;
+        }
+
+        /* FINAL */
+
+        .final {
+            text-align: center;
+            padding: 100px 20px 60px;
+        }
+
+        .final .symbol {
+            font-family: serif;
+            color: var(--gold);
+            font-size: 30px;
+            letter-spacing: 12px;
+        }
+
+        .final h2 {
+            font-size: 36px;
+            color: var(--gold);
+            font-weight: normal;
+            margin-top: 22px;
+        }
+
+        .final p {
+            font-size: 20px;
+            margin-top: 15px;
+            color: #e6cfb3;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 720px) {
+            .intro { padding: 9%; }
+            .intro h1 { font-size: 47px; }
+            .intro-desc { font-size: 19px; }
+
+            .hero {
+                min-height: 75svh;
+                padding: 9%;
+            }
+
+            .memory-album {
+                grid-template-columns: 1fr;
+                gap: 65px;
+                padding: 50px 25px 65px;
+            }
+
+            .stamp {
+                width: 205px;
+            }
+
+            .stamp img { height: 220px; }
+
+            .album-story { text-align: center; }
+
+            .album-top { justify-content: center; }
+
+            .album-date { font-size: 57px; }
+
+            .album-quote { font-size: 24px; }
+
+            .album-signature { text-align: center; }
+
+            .pomegranate {
+                top: 15px;
+                left: 15px;
+            }
+
+            .story {
+                padding: 30px 20px;
+                margin-top: 45px;
+            }
+
+            .story p { font-size: 21px; }
+
+            .section-heading h2 { font-size: 31px; }
+
+            .final { padding-top: 70px; }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div id="stars"></div>
+
+<!-- INTRO -->
+
+<section class="intro" id="intro">
+    <div class="intro-content">
+
+        <div class="kicker">A NIGHT MADE FOR YOU ✦</div>
+
+        <h1>
+            بعضی آدم‌ها<br>
+            خودِ <span>قشنگیِ زندگی</span>‌ان...
+        </h1>
+
+        <p class="intro-desc">
+            و این شب، بهونه‌ایه برای اینکه بهت بگم چقدر خاصی
+        </p>
+
+        <div class="line"></div>
+
+        <button class="enter" onclick="openPage()">
+            یه چیزی برات دارم ❤️
+        </button>
+
+    </div>
+</section>
+
+<!-- MAIN -->
+
+<main class="main" id="main">
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <div class="hero-label">
+                ✦ شب یلدا · برای تو
+            </div>
+
+            <h2>
+                بلندترین شب سال<br>
+                با <span>قشنگ‌ترین آدم دنیا</span>
+            </h2>
+
+            <p>
+                یلدات مبارک جوجه‌رنگی من ❤️
+            </p>
+
+        </div>
+    </section>
+
+    <!-- MEMORY ALBUM -->
+
+    <section class="content">
+
+        <div class="section-heading">
+            <small>A LITTLE MEMORY OF US</small>
+            <h2>یه خاطره برای موندن...</h2>
+        </div>
+
+        <div class="memory-album">
+
+            <div class="pomegranate">❀</div>
+
+            <!-- STAMP -->
+
+            <div class="stamp-area">
+
+                <div class="stamp">
+
+                    <img
+                            src="her.webp"
+                            alt="عکس قشنگ‌ترین آدم زندگی من"
+                    >
+
+                    <div class="stamp-bottom">
+                        قشنگ‌ترین خاطره
+                    </div>
+
+                    <div class="stamp-code">
+                        LOVE · FOREVER · 1405
+                    </div>
+
+                </div>
+
+                <div class="stamp-caption">
+                    یک قاب کوچک از دنیای من ❤️
+                </div>
+
+            </div>
+
+            <!-- ALBUM TEXT -->
+
+            <div class="album-story">
+
+                <div class="album-top">
+                    <div class="ornament">✦</div>
+                    <span>A SPECIAL DAY TO REMEMBER</span>
+                </div>
+
+                <div class="album-date">
+                    ۳۰ آذر
+                </div>
+
+                <div class="album-subtitle">
+                    بلندترین شب، قشنگ‌ترین بهانه
+                </div>
+
+                <div class="album-divider">❦</div>
+
+                <div class="album-quote">
+                    بعضی خاطره‌ها<br>
+                    از خودِ <span>یلدا</span> هم موندگارترن...
+                </div>
+
+                <div class="album-note">
+                    و بین تمام اتفاق‌های قشنگ این دنیا،
+                    من خوش‌شانس بودم که تو شدی
+                    یکی از قشنگ‌ترین قسمت‌های زندگی من.
+                </div>
+
+                <div class="album-signature">
+                    برای تو، با تمام قلبم ♥
+                </div>
+
+            </div>
+
+            <div class="album-number">
+                NO. 001 — A MEMORY
+            </div>
+
+        </div>
+
+        <!-- LOVE STORY -->
+
+        <div class="story">
+
+            <div class="opening">
+                یلدات مبارک ای قشنگ‌ترین بهانه‌ی لبخندم ❤️
+            </div>
+
+            <p>
+                می‌دونی جوجه‌رنگی من...
+                <br>
+                می‌گن یلدا بلندترین شب ساله اما برای من هیچ شبی به اندازه‌ی فکر کردن به تو طولانی و شیرین نیست.
+            </p>
+
+            <p>
+                تو همون اتفاق قشنگی هستی که دلم می‌خواد هزار بار دیگه توی زندگیم تکرار بشه.
+                قربون اون خنده‌هات برم که حال دلم رو خوب می‌کنه.
+            </p>
+
+            <p>
+                ایشالا به تک‌تک آرزوهایی که ته دلت داری برسی و دنیا همون‌قدر که تو قشنگی باهات مهربون باشه.
+            </p>
+
+            <p>
+                و از همه مهم‌تر...
+                ایشالا به اون قولی که بهم دادی برسی و یه روز کنار هم به آرزویی که با هم ساختیم برسیم.
+            </p>
+
+            <p>
+                الهی همیشه بخندی فسقل خانوم من که خنده‌ی تو قشنگ‌ترین اتفاق دنیاست.
+            </p>
+
+            <div class="ending">
+                دوست دارم بیشتر از چیزی که بشه با کلمه‌ها گفت ❤️
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- END -->
+
+    <footer class="final">
+
+        <div class="symbol">✦ ❦ ✦</div>
+
+        <h2>برای تو، همیشه...</h2>
+
+        <p>
+            با عشق، از طرف کسی که لبخندت براش قشنگ‌ترین اتفاق دنیاست
+        </p>
+
+    </footer>
+
+</main>
+
+<script>
+
+    /* OPENING */
+
+    function openPage() {
+
+        const intro = document.getElementById("intro");
+        const main = document.getElementById("main");
+
+        intro.style.opacity = "0";
+        intro.style.transform = "scale(1.04)";
+
+        setTimeout(() => {
+
+            intro.style.display = "none";
+            main.style.display = "block";
+
+            requestAnimationFrame(() => {
+                main.classList.add("visible");
+            });
+
+            window.scrollTo(0, 0);
+
+        }, 1000);
+    }
+
+    /* GOLDEN PARTICLES */
+
+    const stars = document.getElementById("stars");
+
+    for (let i = 0; i < 30; i++) {
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+        star.textContent = Math.random() > .5 ? "✦" : "·";
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.fontSize = (8 + Math.random() * 12) + "px";
+        star.style.animationDuration = (9 + Math.random() * 13) + "s";
+        star.style.animationDelay = (Math.random() * 12) + "s";
+
+        stars.appendChild(star);
+    }
+
+</script>
+
+</body>
+</html>
